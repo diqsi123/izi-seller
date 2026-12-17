@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Продавцам — IziMarket</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="preload" as="font" href="assets/inter-cyrillic.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/inter-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/face.webp?v=8">
+<link rel="stylesheet" href="styles.css?v=54">
+<link rel="stylesheet" href="seller.css?v=54">
+<script defer src="vendor/number-flow.js"></script><script src="about.js?v=54" defer></script>
+<script defer src="scan.js?v=54"></script>
+</head>
+<body>
+<header id="top">
+ <div class="wrap">
+  <nav class="utility">
+   <a href="/legal"><i data-icon="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg></i>Правила</a><a href="/support"><i data-icon="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M8 9.5a4 4 0 1 1 6.4 3.1c-1.2.9-1.4 1.1-1.4 2h-2c0-2 .5-2.4 2-3.6a2 2 0 1 0-3-1.5ZM12 16a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 1 0 0-2.5"/></svg></i>Поддержка</a><a href="/blog"><i data-icon="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"/></svg></i>Блог</a>
+   <details><summary>Наши проекты<i data-icon="down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></i></summary><div><a href="https://lolz.team/">Lolzteam</a><a href="https://lzt.market/">Market</a><a href="https://zelenka.work/">Zelenka.Work</a></div></details>
+   <details><summary>Соцсети<i data-icon="down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></i></summary><div><a href="https://t.me/izimarket">Telegram</a></div></details>
+   <span class="push"></span><a href="/en/about"><b class="flag"></b>RU<i data-icon="down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></i></a>
+   <span class="currency"><b>₽</b> RUB</span><a href="/sell"><i data-icon="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></i>Начать продавать</a>
+  </nav>
+  <div class="mainnav"><a class="mobile" href="/catalog" aria-label="Каталог"><i data-icon="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M2 12h16M1 18h12"/></svg></i></a>
+   <a class="site-logo" href="/" aria-label="На главную"><img src="assets/logo.svg" width="44" height="44" alt="IziMarket"></a>
+   <a class="btn catalog" href="/catalog"><i data-icon="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M2 12h16M1 18h12"/></svg></i>Каталог</a>
+   <form action="https://izi.market/search" role="search"><button aria-label="Найти"><i data-icon="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg></i></button><input aria-label="Найти товар" type="search" name="q" placeholder="Найти товар" required maxlength="100"></form><a class="mobile" href="/login" aria-label="Войти"><i data-icon="user"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M5 19q7-9 14 0M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></i></a>
+   <a class="btn login" href="/login">Войти</a>
+  </div>
+ </div>
+</header>
+<main class="wrap content shopfront">
+      <section id="about" class="intro">
+        <div class="pitch"><h1>Продавайте игры<br>и подписки</h1><p>Укажите цену и загрузите ключи. IziMarket примет оплату и выдаст товар за вас.</p>
+<div class="actions"><a class="btn" href="/sell">Начать продавать</a><a href="#deal">Как это работает <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11m-4.5-4.6L8 13.5l4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+        <div class="salesMap" aria-hidden="true">
+          <div class="sources">
+            <span><img src="assets/icon2.webp" alt="">Ключ Steam</span>
+            <span><img src="assets/icon8.webp" alt="">Скин CS2</span>
+            <span><img src="assets/discord-brand.webp" alt="">Подписка Discord</span>
+          </div>
+          <svg class="paths" fill="currentColor">
+            <svg width="100%" height="100%" viewBox="0 0 1080 260" preserveAspectRatio="none" fill="none" stroke="currentColor">
+              <path d="M266 66H301C363 66 352 130 414 130H478"/>
+              <path d="M266 130H478"/>
+              <path d="M266 194H301C363 194 352 130 414 130H478"/>
+              <path d="M602 130H746"/>
+            </svg>
+            <!-- Only the paths stretch. Keep the four endpoints in CSS pixels. -->
+            <circle cx="24.62963%" cy="66" r="3"/>
+            <circle cx="24.62963%" cy="130" r="3"/>
+            <circle cx="24.62963%" cy="194" r="3"/>
+            <circle cx="69.07407%" cy="130" r="3"/>
+          </svg>
+          <span class="sold"></span>
+          <div class="hero-art">
+            <div class="cat">
+            <img class="torso" src="assets/cat-body.webp" width="245" height="317" alt="">
+            <div class="nod">
+              <div class="head">
+                <img class="ear ear-l" src="assets/ear-left.webp?v=8" width="255" height="278" alt="">
+                <img class="ear ear-r" src="assets/ear-right.webp?v=8" width="255" height="278" alt="">
+                <img class="face" src="assets/face.webp?v=8" width="845" height="583" alt="">
+                <img class="brows" src="assets/brows.webp?v=8" width="292" height="40" alt="">
+                <div class="eyes">
+                  <img src="assets/whites.webp?v=8" width="402" height="112" alt="">
+                  <div class="sockets">
+                    <div class="gaze"><div class="glance"><img class="iris" src="assets/iris.webp?v=8" width="402" height="112" alt=""><img class="joy" src="assets/iris-stars.webp?v=8" width="402" height="112" alt=""></div></div>
+                  </div>
+                  <img class="lashes" src="assets/lashes.webp?v=8" width="402" height="115" alt="">
+                </div>
+                <svg class="closed" viewBox="0 0 402 112" fill="none" stroke="#081d17" stroke-width="11" stroke-linecap="round">
+                  <path d="M33 58Q85 96 143 66M45 66l-10 4m25 3-5 8M369 58Q317 96 259 66M357 66l10 4m-25 3 5 8"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <svg class="book" viewBox="0 0 180 64" fill="none">
+            <defs>
+              <linearGradient id="graphite" x2=".25" y2="1">
+                <stop stop-color="#69696c"/><stop offset="1" stop-color="#414144"/>
+              </linearGradient>
+            </defs>
+            <g stroke="#0a0a0c" stroke-width="2.6" stroke-linejoin="round">
+              <path fill="#2e2d30" d="M15 54h150l10 3v3q0 2-6 2H11q-6 0-6-2v-3z"/>
+              <path fill="url(#graphite)" d="M14 9q-1-7 6-7h140q7 0 6 7l-7 48H21z"/>
+            </g>
+            <path d="M17 9q-.7-4 4-4h138q4 0 4 3" stroke="#a8a8ad" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M12 58h156" stroke="#818184" stroke-width="1.8" stroke-linecap="round"/>
+            <image href="assets/logo.svg" x="74" y="13" width="32" height="32"/>
+          </svg>
+          <img class="chip steam" src="assets/icon2.webp" width="38" height="38" alt="">
+          <img class="chip cs" src="assets/icon8.webp" width="38" height="38" alt="">
+          <img class="chip discord" src="assets/discord-brand.webp" width="38" height="38" alt="">
+        </div>
+        </div></section>
+<section id="catalogue"><div class="bar"><h2>Что можно продавать</h2><div id="filters" role="group" aria-label="Категории товаров"></div></div><div id="tiles"></div></section>
+<section id="calc"><div class="calcTitle"><h2>Сколько вы заработаете</h2><button class="resetCalc" aria-label="Сбросить расчёт" type="button" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M2.5 2v4h4M2.7 5.7A5.5 5.5 0 1 1 3 10"/></svg>Сбросить</button></div>
+<div class="estimate"><form class="panel controls" autocomplete="off" spellcheck="false"><div id="sliders"></div>
+<div class="expenses"><label>Комиссия площадки, %<input id="rate" inputmode="decimal" value="10"></label><label>Расходы на продажу, ₽<input id="cost" inputmode="numeric" placeholder="0"></label></div>
+</form>
+<div class="printer"><div class="paperWindow"><div class="receiptBody panel"><div>Выручка<b id="gross"></b></div><div>Комиссия<b id="fee"></b></div><div>Расходы<b id="outlay"></b></div><div>С одной продажи<b id="unit"></b></div><div class="tearLine" aria-hidden="true"></div><span id="summary">За месяц после комиссии</span><strong id="net"></strong><a class="btn" href="/sell">Создать лот</a></div></div></div></div></section>
+<section id="deal" aria-labelledby="deal-title" data-role="seller">
+        <div class="section-heading">
+          <h2 id="deal-title">Как проходит сделка</h2>
+          <div class="roles" role="group" aria-label="Ваша роль">
+            <button data-role="buyer" aria-pressed="false">Покупателю</button>
+            <button data-role="seller" aria-pressed="true">Продавцу</button>
+          </div>
+        </div>
+        <div class="example panel">
+          <div class="steps" role="group" aria-label="Этапы сделки">
+            <button aria-pressed="true" data-step="0">
+              <b>1</b>
+              <span class="copy">
+                <span class="buyer" aria-hidden="true">Выберите товар<small>Сравните цены и отзывы, затем нажмите «Купить».</small></span>
+                <span class="seller-copy">Создайте лот<small>Укажите название и цену, затем опубликуйте лот.</small></span>
+              </span>
+            </button>
+            <button aria-pressed="false" data-step="1">
+              <b>2</b>
+              <span class="copy">
+                <span class="buyer" aria-hidden="true">Оплатите заказ<small>До конца сделки деньги останутся у IziMarket.</small></span>
+                <span class="seller-copy">Дождитесь оплаты<small>В «Моих продажах» выберите «Ждут&nbsp;выдачи».</small></span>
+              </span>
+            </button>
+            <button aria-pressed="false" data-step="2">
+              <b>3</b>
+              <span class="copy">
+                <span class="buyer" aria-hidden="true">Проверьте товар<small>Если товар отличается от описания, откройте спор.</small></span>
+                <span class="seller-copy">Передайте товар<small>Отправьте ключ в чат заказа или настройте автовыдачу.</small></span>
+              </span>
+            </button>
+            <button aria-pressed="false" data-step="3">
+              <b>4</b>
+              <span class="copy">
+                <span class="buyer" aria-hidden="true">Завершите сделку<small>Подтвердите получение, и мы переведём деньги продавцу.</small></span>
+                <span class="seller-copy">Получите деньги<small>После сделки выплата появится в кошельке.</small></span>
+              </span>
+            </button>
+          </div>
+          <div class="scene" role="img" aria-label="Укажите название, цену и нажмите «Опубликовать».">
+            <svg width="0" height="0" class="glyphs" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- AppKit arrow geometry. The click point is (5,5) in the shared viewBox. -->
+                <g id="mini-pointer">
+                  <path fill="#fff" d="M4 4.33a.9.9 0 0 1 1.54-.64l8.37 8.37a1.72 1.72 0 0 1-1.22 2.94h-1.2l1.22 2.96a2.1 2.1 0 0 1-3.88 1.6l-1.22-2.95-.73.64A1.73 1.73 0 0 1 4 15.94Z"/>
+                  <path fill="#080809" d="M5 5a.15.15 0 0 1 .26-.1l7.88 7.88c.45.45.13 1.22-.51 1.22H9.98l1.77 4.28a1.07 1.07 0 0 1-1.98.82l-1.8-4.34-1.77 1.58A.72.72 0 0 1 5 15.8Z"/>
+                </g>
+                <g id="mini-tick" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m4.5 12.5 5 5 10-11"/></g>
+                <g id="mini-check"><circle cx="12" cy="12" r="10.5"/><path stroke="#183f31" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="m7.6 12.2 3.1 3.1 5.9-6.3"/></g>
+                <g id="mini-arrow" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></g>
+                <g id="mini-star"><path d="M11.04 2.58c.39-.83 1.54-.83 1.94 0L15.53 8l5.77.8c.96.14 1.33 1.28.62 1.98l-4.16 4.08.98 5.76c.16.97-.8 1.65-1.65 1.2L12 19.08l-5.1 2.74c-.85.45-1.81-.23-1.65-1.2l.99-5.76-4.16-4.08c-.71-.7-.34-1.84.62-1.98L8.46 8Z"/></g>
+                <g id="mini-wallet"><path fill-rule="evenodd" d="M2 7a4 4 0 0 1 3.5-4L17 1.8c1.2-.1 2.1.7 2.1 1.8V5h-13a1 1 0 0 0 0 2H19a3 3 0 0 1 3 3v1h-5a3.5 3.5 0 0 0 0 7h5v.5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Zm20 6h-5a1.5 1.5 0 0 0 0 3h5Z"/></g>
+                <g id="mini-sbp">
+<path fill="#fcb72b" d="M10.45 0v12h3V4.9l-3-4.9Z"/>
+<path fill="#ff8517" d="m10.45 0 3 4.9 3.04 1.77h5.32Z"/>
+<path fill="#e80945" d="m13.45 8.44 3.04-1.77h5.32l-8.36 4.88Z"/>
+<path fill="#64599e" d="M2 5.32v13.36l2.93-5.01v-3.4Z"/>
+<path fill="#984995" d="m2 18.68 10.97-6.37-2.95-1.72-5.09 3.08Z"/>
+<path fill="#82bf2b" d="M10.45 12v12l3-4.9V12Z"/>
+<path fill="#008b48" d="M10.45 24 21.81 17.33h-5.32l-3.04 1.77Z"/>
+<path fill="#009fd9" d="m2 5.32 19.81 12.01h-5.32l-11.56-6.8Z"/>
+<path fill="#087abe" d="m2 5.32 2.93 5.21 1.3.76-2.22-4.75Z"/>
+
+</g>
+                <g id="mini-eye"><path fill-rule="evenodd" d="M1.1 11.1c2.1-4 6.2-6.6 10.9-6.6s8.8 2.6 10.9 6.6c.3.6.3 1.2 0 1.8-2.1 4-6.2 6.6-10.9 6.6s-8.8-2.6-10.9-6.6a2 2 0 0 1 0-1.8ZM12 17a5 5 0 1 0 0-10 5 5 0 1 0 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 1 0 0 6Z"/></g>
+                <g id="mini-copy" stroke="currentColor" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="3.2"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8.5A2.5 2.5 0 0 0 4.5 16h.6"/></g>
+                <g id="mini-send"><path d="M2.3 4.1c-.4-1.5.8-2.4 2-1.8l17 8.4a1.45 1.45 0 0 1 0 2.6l-17 8.4c-1.2.6-2.4-.3-2-1.8L4 13.7l9.3-1.2c.6-.1.6-.9 0-1L4 10.3Z"/></g>
+                <g id="mini-read" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m2 13 4.5 4.5L17 7m-6 9 1.7 1.7L23 7"/></g>
+                <g id="mini-chevron" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></g>
+                <g id="mini-clock"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 1 0 0-22Zm-1 5a1 1 0 0 1 2 0v5.5l3.8 2.9a1 1 0 0 1-1.2 1.6l-4.2-3.2q-.4-.3-.4-.8Z"/></g>
+              </defs>
+            </svg>
+            <div data-scene="buyer-0" class="mini choose">
+              <div class="demo-list">
+              <div class="ghost listing"><img alt="" width="32" height="32" src="assets/icon1.webp"><div class="fill"><span>PlayStation</span><small>Карта пополнения</small></div><span class="price">2 000 ₽</span></div>
+              <div class="featured">
+                <div class="listing"><img alt="" width="32" height="32" src="assets/icon2.webp"><div class="fill"><span>Ключ Steam</span><span class="rate"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-star"/></svg><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-star"/></svg><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-star"/></svg><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-star"/></svg><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-star"/></svg></span></div><span class="price">1 500 ₽</span></div>
+                <div class="buy-area"><div class="demo-cta"><span class="initial">Купить за 1 500 ₽</span><span class="result"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-arrow"/></svg>Оформление заказа</span></div></div>
+              </div>
+              <div class="ghost listing"><img alt="" width="32" height="32" src="assets/icon3.webp"><div class="fill"><span>Xbox</span><small>Подписка</small></div><span class="price">950 ₽</span></div>
+            </div>
+              <div class="pointer" aria-hidden="true"><div class="click-ring"></div><svg viewBox="1 1 16 24" width="16" height="24"><use href="#mini-pointer"/></svg></div>
+            </div>
+            <div data-scene="buyer-1" class="mini pay">
+              <div class="fragment">
+              <div class="mini-title">Способ оплаты</div>
+              <div class="methods">
+                <div class="method sbp"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-sbp"/></svg>СБП<span class="radio"><span></span></span></div>
+                <div class="method"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-wallet"/></svg>Баланс<span class="radio"></span></div>
+              </div>
+              <div class="subtotal"><span>Итого</span><span class="price">1 500 ₽</span></div>
+              <div class="demo-cta"><span class="initial">Оплатить<svg class="glyph" viewBox="0 0 24 24"><use href="#mini-arrow"/></svg></span><span class="result"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-tick"/></svg>Оплачено</span></div>
+            </div>
+              <div class="pointer" aria-hidden="true"><div class="click-ring"></div><svg viewBox="1 1 16 24" width="16" height="24"><use href="#mini-pointer"/></svg></div>
+            </div>
+            <div data-scene="buyer-2" class="mini reveal">
+              <div class="fragment">
+              <div class="listing"><img alt="" width="32" height="32" src="assets/icon2.webp"><div class="fill"><span>Ключ Steam</span><small>Данные заказа</small></div></div>
+              <div class="secret"><span class="masked">•••••&ensp;•••••&ensp;•••••</span><span class="plain">Q8V3K-T7Y9N-P4R2S</span></div>
+              <div class="demo-cta muted"><span class="initial"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-eye"/></svg>Показать данные</span><span class="result"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-copy"/></svg>Копировать ключ</span></div>
+            </div>
+              <div class="pointer" aria-hidden="true"><div class="click-ring"></div><svg viewBox="1 1 16 24" width="16" height="24"><use href="#mini-pointer"/></svg></div>
+            </div>
+            <div data-scene="buyer-3" class="mini approve">
+              <div class="fragment">
+              <div class="listing"><img alt="" width="32" height="32" src="assets/icon2.webp"><div class="fill"><span>Ключ Steam</span><small>Проверка товара</small></div><span class="price">1 500 ₽</span></div>
+              <div class="verifyStep"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-check"/></svg>Ключ проверен</div>
+              <div class="demo-cta"><span class="initial">Подтвердить получение</span><span class="result"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-tick"/></svg>Сделка завершена</span></div>
+            </div>
+              <div class="pointer" aria-hidden="true"><div class="click-ring"></div><svg viewBox="1 1 16 24" width="16" height="24"><use href="#mini-pointer"/></svg></div>
+            </div>
+            <div data-scene="seller-0" class="mini publish show">
+              <div class="fragment">
+              <div class="publishHead"><img src="assets/icon2.webp" alt="">Новый товар</div>
+              <div class="edit-row"><small>Название</small><span>Ключ Steam</span></div>
+              <div class="edit-row"><small>Цена</small><span>1 500 ₽</span></div>
+              <div class="demo-cta"><span class="initial">Опубликовать</span><span class="result"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-tick"/></svg>Опубликовано</span></div>
+            </div>
+              <div class="pointer" aria-hidden="true"><div class="click-ring"></div><svg viewBox="1 1 16 24" width="16" height="24"><use href="#mini-pointer"/></svg></div>
+            </div>
+            <div data-scene="seller-1" class="mini sales">
+              <div class="fragment">
+              <div class="mini-title">Мои продажи</div>
+              <div class="filters"><span>Все</span><span class="waiting">Ждут выдачи <b>1</b></span></div>
+              <div class="preview-row"><div class="prior listing"><img alt="" width="32" height="32" src="assets/icon8.webp"><div class="fill"><span>Скин CS2</span><small>Завершён</small></div><span class="price">800 ₽</span></div><div class="order-row"><div class="listing"><img alt="" width="32" height="32" src="assets/icon2.webp"><div class="fill"><span>Ключ Steam</span><small class="paid-state">Оплачено</small></div><span class="price">1 500 ₽</span></div></div></div>
+            </div>
+              <div class="pointer" aria-hidden="true"><div class="click-ring"></div><svg viewBox="1 1 16 24" width="16" height="24"><use href="#mini-pointer"/></svg></div>
+            </div>
+            <div data-scene="seller-2" class="mini send">
+              <div class="fragment">
+              <div class="mini-title">Чат заказа</div>
+              <div class="thread">
+                <div class="incoming">Оплатил, жду ключ</div>
+                <div class="outgoing">Q8V3K-T7Y9N-P4R2S<svg class="glyph" viewBox="0 0 24 24"><use href="#mini-read"/></svg></div>
+              </div>
+              <div class="compose"><span class="hint">Сообщение</span><span class="draft">Q8V3K-T7Y9N-P4R2S</span><div class="send-button"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-send"/></svg></div></div>
+            </div>
+              <div class="pointer" aria-hidden="true"><div class="click-ring"></div><svg viewBox="1 1 16 24" width="16" height="24"><use href="#mini-pointer"/></svg></div>
+            </div>
+            <div data-scene="seller-3" class="mini payout">
+              <div class="fragment">
+              <div class="wallet-link"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-wallet"/></svg>Кошелёк<svg class="glyph" viewBox="0 0 24 24"><use href="#mini-chevron"/></svg></div>
+              <div class="preview-row"><div class="prior breakdown"><span>Продажа ключа<b>1 500 ₽</b></span><span>Комиссия 10%<b>−150 ₽</b></span></div><div class="operations">
+                <div class="mini-title">История операций</div>
+                <div class="payment-row"><span class="deposit"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-arrow"/></svg></span><div class="fill"><span>Продажа ключа</span><small class="paid-state"><svg class="glyph" viewBox="0 0 24 24"><use href="#mini-tick"/></svg>Успешно</small></div><b class="earned">+1 350 ₽</b></div>
+              </div></div>
+            </div>
+              <div class="pointer" aria-hidden="true"><div class="click-ring"></div><svg viewBox="1 1 16 24" width="16" height="24"><use href="#mini-pointer"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="benefits" id="benefits" aria-label="Что IziMarket берёт на себя">
+<h2>IziMarket <span class="clause"><button>принимает оплату</button>,</span><br> <button>выдаёт ключи</button> <span class="clause">и <button>решает споры</button></span></h2>
+<div class="benefitGrid">
+<article>
+  <button type="button" class="snippet orderSlip" aria-label="Повторить приём оплаты">
+    <span class="slip" aria-hidden="true">
+      <span class="orderHead">Заказ № 2841<small>14:32</small></span>
+      <span class="itemRow"><img src="assets/icon2.webp" alt=""><span>Ключ Steam</span><b>1 500 ₽</b></span>
+      <span class="tearLine"></span>
+      <span class="stateLine"><span class="waitPay"><u></u>Ожидает оплаты</span><span class="paidNow"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><use href="#mini-check"/></svg>Оплачено</span></span>
+    </span>
+  </button>
+  <h3>Приём оплаты</h3><p>Деньги остаются у нас, пока покупатель проверяет товар.</p>
+</article>
+<article id="autokey">
+  <button type="button" class="snippet stockScene" aria-label="Повторить автовыдачу ключа Steam">
+    <span class="keyStack" aria-hidden="true">
+      <span class="keyBacking"></span>
+      <span class="ticket">
+        <img src="assets/icon2.webp" width="32" height="32" alt="">
+        <span class="keyDetails">
+          <span class="keyTitle">Ключ Steam
+            <svg class="keyLock" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+              <path class="shackle" d="M5.75 9V6a4.25 4.25 0 0 1 8.5 0v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path fill-rule="evenodd" d="M5 8h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zm4 4a1 1 0 0 1 2 0v2a1 1 0 0 1-2 0z"/>
+            </svg>
+          </span>
+          <code><span class="keyGroup"><span>•••••</span><span>Q8V3K</span></span>-<span class="keyGroup"><span>•••••</span><span>T7Y9N</span></span>-<span class="keyGroup"><span>•••••</span><span>P4R2S</span></span></code>
+        </span>
+      </span>
+    </span>
+    <span class="dispatch" aria-hidden="true">
+      <span class="queued"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><use href="#mini-clock"/></svg>Готов к выдаче</span>
+      <span class="keySent"><svg width="17" height="17" viewBox="0 0 24 24"><use href="#mini-read"/></svg>Ключ отправлен покупателю</span>
+    </span>
+  </button>
+  <h3>Автовыдача ключей</h3><p>Загрузите ключи заранее. После оплаты отправим ключ покупателю.</p>
+</article>
+<article>
+  <button type="button" class="snippet caseScene" aria-label="Повторить разбор спора">
+    <span class="caseLog" aria-hidden="true">
+      <span class="complaint"><b>Покупатель</b>Ключ не работает</span>
+      <span class="evidence"><span class="upload"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 7a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5zm4.5 1a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM4 17v.2C4 19 5.3 20 7 20h10a3 3 0 0 0 3-3v-2l-4.1-4.2a1.8 1.8 0 0 0-2.7 0l-4.3 5-1.6-1.4a1.2 1.2 0 0 0-1.7.2Z"/></svg>Ошибка.png</span>
+      <span class="arbitrator"><b><img src="assets/arbitration.svg" alt="">Арбитр</b>Проверю дату активации</span>
+    </span>
+  </button>
+  <h3>Разбор споров</h3><p>Если возникнет спор, арбитр проверит переписку и доказательства обеих сторон.</p></article>
+</div></section>
+<section class="withdraw" id="withdraw"><h2>Вывод денег</h2>
+<div class="panel payInfo"><div class="payoutArt" aria-hidden="true"><div class="transferMap">
+  <div class="funds"><div><img src="assets/logo.svg" alt="">К выводу</div><b>1 350 ₽</b></div>
+  <svg class="branches" width="100%" height="150" viewBox="0 0 120 150" fill="none" preserveAspectRatio="none" stroke="#48484d" stroke-linecap="round">
+    <path d="M0 75H20C69 75 51 21 98 21H120"/>
+    <path d="M0 75H120"/>
+    <path d="M0 75H20C69 75 51 129 98 129H120"/>
+  </svg>
+  <div class="methodsList">
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="#dfdfe2"><path d="M1 8V7a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v1ZM1 11h22v6a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4Z"/><rect x="4" y="15" width="6" height="2" rx="1" fill="#303034"/></svg>Карта</div>
+    <div><img src="assets/USDT.svg" alt="">USDT</div>
+    <div><img src="assets/lolz.svg" alt="">Lolzteam</div>
+  </div>
+</div></div>
+  <div class="payCopy">
+    <h3>На карту, криптокошелёк или Lolzteam</h3>
+    <p>Деньги доступны после холда и окончания гарантии. Дата вывода указана в <a href="/wallet">кошельке</a>.</p>
+    <div class="question">
+      <button type="button" class="ask" aria-controls="payout-hold" aria-expanded="false">От чего зависит срок холда?<i aria-hidden="true"></i></button>
+      <div id="payout-hold" class="reply" inert><div><div class="replyBody">
+        <p>Чем больше завершённых продаж в разделе, тем короче холд. Продажи с проигранным спором не учитываются.</p>
+        <table class="levels"><thead><tr><th scope="col">Продажи в разделе</th><th scope="col">Срок холда</th></tr></thead>
+          <tbody><tr><td>0–2</td><td>72 часа</td></tr><tr><td>3–9</td><td>24 часа</td></tr><tr><td>10–29</td><td>12 часов</td></tr><tr><td>30–999</td><td>3 часа</td></tr><tr><td>1 000+</td><td>Без холда</td></tr></tbody>
+        </table>
+        <p>Если за 30 дней более 10% сделок решены в пользу покупателя, холд могут продлить до 72 часов.</p>
+      </div></div></div>
+    </div>
+    <div class="question">
+      <button type="button" class="ask" aria-controls="payout-fee" aria-expanded="false">Какая комиссия за вывод?<i aria-hidden="true"></i></button>
+      <div id="payout-fee" class="reply" inert><div><div class="replyBody">
+        <p>Комиссию, курс и лимиты вы увидите в форме вывода. Комиссию вычтем из суммы перевода.</p>
+        <a href="/rules/sellers">Условия для продавцов</a>
+      </div></div></div>
+    </div>
+    <div class="question">
+      <button type="button" class="ask" aria-controls="payout-time" aria-expanded="false">Когда рассмотрят заявку?<i aria-hidden="true"></i></button>
+      <div id="payout-time" class="reply" inert><div><div class="replyBody">
+        <p>Срок рассмотрения — до 30 рабочих дней. Если выводите деньги на Lolzteam, сначала привяжите аккаунт.</p>
+      </div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq">
+  <div class="faqTitle">
+    <h2>Частые вопросы</h2>
+    <a class="supportButton" href="/support">Задать вопрос поддержке
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg>
+    </a>
+  </div>
+  <div class="answers">
+    <div class="question">
+      <button type="button" class="ask" aria-controls="answer-5" aria-expanded="false">Как выставить первый товар?<i aria-hidden="true"></i></button>
+      <div id="answer-5" class="reply" inert><div><div class="replyBody">
+        <p>Изучите <a href="/rules/sellers">правила для продавцов</a>. Укажите название товара, цену, способ и срок выдачи, затем опубликуйте лот.</p>
+        <a href="/sell">Добавить товар</a>
+      </div></div></div>
+    </div>
+    <div class="question">
+      <button type="button" class="ask" aria-controls="answer-auto" aria-expanded="false">Как включить автовыдачу?<i aria-hidden="true"></i></button>
+      <div id="answer-auto" class="reply" inert><div><div class="replyBody">
+        <p>При создании лота включите автовыдачу и загрузите ключи. После оплаты IziMarket отправит ключ покупателю, даже если вы не в сети.</p>
+      </div></div></div>
+    </div>
+    <div class="question">
+      <button type="button" class="ask" aria-controls="answer-2" aria-expanded="false">Как защищена сделка?<i aria-hidden="true"></i></button>
+      <div id="answer-2" class="reply" inert><div><div class="replyBody">
+        <p>Пока покупатель проверяет товар, деньги хранятся у IziMarket. Вы получите оплату, когда покупатель подтвердит получение или истечёт срок проверки.</p>
+        <button type="button" data-safe aria-haspopup="dialog">Подробнее о защите сделки</button>
+      </div></div></div>
+    </div>
+    <div class="question">
+      <button type="button" class="ask" aria-controls="answer-dispute" aria-expanded="false">Что делать, если открыт спор?<i aria-hidden="true"></i></button>
+      <div id="answer-dispute" class="reply" inert><div><div class="replyBody">
+        <p>Опишите в чате заказа, как вы передали товар, и приложите подтверждение. Арбитр изучит переписку и доказательства обеих сторон. До решения арбитра деньги останутся у площадки.</p>
+      </div></div></div>
+    </div>
+    <div class="question">
+      <button type="button" class="ask" aria-controls="answer-0" aria-expanded="false">Как рассчитать доход?<i aria-hidden="true"></i></button>
+      <div id="answer-0" class="reply" inert><div><div class="replyBody">
+        <p>Укажите цену товара, число продаж в месяц, комиссию и расходы на одну продажу. Калькулятор покажет, сколько вы получите с одной сделки и за месяц.</p>
+        <a href="#calc">Рассчитать доход</a>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+<section id="start"><div class="panel sellerEnd"><div class="endCopy"><h2>Создайте первый лот</h2><a class="btn" href="/sell">Начать продавать</a></div></div></section></main>
+<dialog aria-labelledby="safe-title" aria-describedby="safe-description">
+  <div class="safe-panel">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/shield-poster.webp">
+      <img class="shield" alt="" src="assets/shield-spin.webp" width="88" height="88">
+    </picture>
+    <h2 id="safe-title">Безопасная сделка</h2>
+    <p id="safe-description">Оплата у площадки,<br>пока сделка не завершится</p>
+    <ul>
+      <li><img src="assets/payment-hold.svg" alt=""><div><h3>Деньги у площадки</h3><p>Продавец получит оплату после вашего подтверждения или когда закончится срок проверки.</p></div></li>
+      <li><img src="assets/delivery-deadline.svg" alt=""><div><h3>Выдача в срок</h3><p>Если продавец не выдаст товар вовремя, можно отменить сделку и вернуть деньги.</p></div></li>
+      <li><img src="assets/inspect-item.svg" alt=""><div><h3>Сначала проверьте</h3><p>Подтвердите получение после проверки. Когда продавец получит деньги, открыть спор уже не получится.</p></div></li>
+      <li><img src="assets/arbitration.svg" alt=""><div><h3>Спор с арбитром</h3><p>Откройте спор до конца срока проверки. Деньги останутся у площадки до решения арбитра.</p></div></li>
+    </ul>
+    <button autofocus class="btn dismiss">Понял, спасибо</button>
+  </div>
+</dialog>
+<footer id="footer">
+  <div class="wrap">
+    <div class="footerMain">
+      <div class="footerIdentity">
+        <a href="/" class="brand"><img width="34" height="34" src="assets/logo.svg" alt="">IziMarket</a>
+        <a class="footerTelegram" href="https://t.me/izimarket">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24Zm5.94 7.27-2 10.1c-.16.73-.59.9-1.19.56l-3.1-2.29-1.5 1.45c-.17.17-.31.31-.64.31l.22-3.15 5.74-5.19c.25-.22-.05-.35-.39-.13L8 13.4l-3.06-.96c-.66-.21-.68-.66.14-.98l11.96-4.61c.55-.2 1.03.13.9.42Z" fill-rule="evenodd"/></svg>
+          Telegram
+        </a>
+      </div>
+      <nav class="footerNav" aria-label="Разделы IziMarket">
+        <div class="footGroup">
+          <h3>Покупателям</h3>
+          <div class="footerLinks" id="foot-buy"><div>
+            <a href="/catalog">Каталог</a>
+            <a href="/my/purchases">Мои покупки</a>
+            <a href="/my/favorites">Избранное</a>
+            <a href="/blog">Блог</a>
+          </div></div>
+        </div>
+        <div class="footGroup">
+          <h3>Продавцам</h3>
+          <div class="footerLinks" id="foot-sell"><div>
+            <a href="/sell">Начать продавать</a>
+            <a href="/my/products">Мои товары</a>
+            <a href="/my/sales">Продажи</a>
+            <a href="/wallet">Кошелёк</a>
+          </div></div>
+        </div>
+        <div class="footGroup">
+          <h3>Помощь</h3>
+          <div class="footerLinks" id="foot-help"><div>
+            <a href="/support">Поддержка</a>
+            <a href="#faq">Частые вопросы</a>
+            <a href="/legal">Правила</a>
+            <a href="/rules/sellers">Условия для продавцов</a>
+          </div></div>
+        </div>
+        <div class="footGroup projects">
+          <h3>Наши проекты</h3>
+          <div class="footerLinks" id="foot-projects"><div>
+            <a href="https://lolz.team/">Lolzteam</a>
+            <a href="https://lzt.market/">Market</a>
+            <a href="https://zelenka.work/">Zelenka.Work</a>
+          </div></div>
+        </div>
+      </nav>
+    </div>
+    <div class="footerBase">
+      <small>© 2026 IziMarket</small>
+      <a href="/privacy">Конфиденциальность</a>
+      <a href="/cookies">Файлы cookie</a>
+      <a class="toTop" href="#top" aria-label="Наверх страницы" title="Наверх">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+<nav class="dock"><a href="/"><i data-icon="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-6H9v6H3z"/></svg></i>Главная</a><a href="/catalog"><i data-icon="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 5l10 5"/></svg></i>Каталог</a><a href="/my/purchases"><i data-icon="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7a5 5 0 0 1 10 0h2q1.5 0 1.7 2l1 10q0 3-3 3H5q-3 0-3-3L3.3 9q.2-2 2-2zM9 7h6a3 3 0 0 0-6 0M7 10a5 5 0 0 0 10 0h-2a3 3 0 0 1-6 0Z"/></svg></i>Покупки</a><a href="/login"><i data-icon="user"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M5 19q7-9 14 0M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></i>Войти</a></nav></body></html>
