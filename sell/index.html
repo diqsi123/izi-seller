@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Новый товар — IziMarket</title>
+    <link rel="icon" href="assets/logo.svg" />
+    <link
+      rel="preload"
+      href="assets/inter-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="vendor/number-flow.js"></script>
+    <script defer src="numbers.js"></script>
+    <link rel="stylesheet" href="delivery.css" />
+    <script defer src="delivery.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#product">К форме товара</a>
+    <header>
+      <div class="wrap">
+        <nav class="utility row">
+          <a href="https://izi.market/legal"><i data-i="Book"></i>Правила</a>
+          <a href="https://izi.market/support"
+            ><i data-i="HelpCircle"></i>Поддержка</a
+          >
+          <a href="https://izi.market/blog"><i data-i="File06"></i>Блог</a>
+          <details>
+            <summary>Наши проекты<i data-i="down"></i></summary>
+            <div>
+              <a href="https://lolz.team">Lolzteam</a
+              ><a href="https://lzt.market">Market</a>
+            </div>
+          </details>
+          <details>
+            <summary>Соцсети<i data-i="down"></i></summary>
+            <div><a href="https://t.me/izimarket">Telegram</a></div>
+          </details>
+          <span class="push row"><b class="flag"></b> RU <em>/</em> RUB</span>
+          <a href="https://izi.market/sell"
+            ><i data-i="Plus"></i>Начать продавать</a
+          >
+        </nav>
+        <div class="head row">
+          <a
+            class="onlyMobile sq"
+            href="https://izi.market/catalog"
+            aria-label="Каталог"
+          >
+            <i data-i="grid"></i>
+          </a>
+          <a href="https://izi.market" aria-label="Главная"
+            ><img src="assets/logo.svg" width="40" height="40" alt="IziMarket"
+          /></a>
+          <a class="primary btn cat" href="https://izi.market/catalog"
+            ><i data-i="grid"></i>Каталог</a
+          >
+          <form role="search" class="row" action="https://izi.market/search">
+            <button aria-label="Поиск"><i data-i="search"></i></button
+            ><input
+              type="search"
+              name="q"
+              placeholder="Найти товар"
+              aria-label="Найти товар"
+              required
+            />
+          </form>
+          <div class="row tools">
+            <a class="sq" href="https://izi.market/chats" aria-label="Чаты"
+              ><i data-i="chat"></i><b>3</b></a
+            ><a class="sq" href="https://izi.market/orders" aria-label="Заказы"
+              ><i data-i="box"></i></a
+            ><a
+              class="sq"
+              href="https://izi.market/notifications"
+              aria-label="Уведомления"
+              ><i data-i="bell"></i><b>10</b></a
+            >
+          </div>
+          <details class="profile">
+            <summary>
+              <img
+                src="assets/avatar.webp"
+                width="26"
+                height="26"
+                alt="Профиль"
+              /><span>1 765,00 ₽</span><i data-i="down"></i>
+            </summary>
+            <div>
+              <a href="https://izi.market/settings">Настройки</a
+              ><a href="https://izi.market/wallet">Кошелёк</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="topline row">
+      <nav class="crumb row" aria-label="Навигация">
+        <a href="https://izi.market/">Главная</a
+        ><i data-i="ChevronRightSmall"></i
+        ><a href="https://izi.market/sell">Продать</a
+        ><i data-i="ChevronRightSmall"></i
+        ><a href="https://izi.market/fortnite">Fortnite</a
+        ><i data-i="ChevronRightSmall"></i><span>В-баксы</span>
+      </nav>
+          <button type="button" aria-label="Предпросмотр" id="jump" class="btn row">
+            <i data-i="eye"></i>Предпросмотр
+          </button>
+          <button
+            aria-label="Сохранить черновик"
+            class="save row push"
+            id="save"
+          >
+            <i data-i="File06"></i>Сохранить черновик
+          </button>
+        </div>
+      <main>
+        <h1 class="sr-title">Создание товара</h1>
+        <div class="layout" aria-busy="true">
+          <form id="product" novalidate tabindex="-1">
+            <div class="product-head">
+              <div class="listing-tabs" role="tablist" aria-label="Создание товара">
+                <button type="button" role="tab" id="s1" aria-controls="first" aria-selected="true" aria-current="step">
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%"><path id="stepMark" d="M13 16.8 L13 7 L9.8 9.2" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Новый товар
+                </button>
+                <button type="button" role="tab" id="s2" aria-controls="second" aria-selected="false" tabindex="-1">
+                  <span aria-hidden="true">2</span>Выдача товара
+                </button>
+              </div>
+            <section id="lots" class="panel" hidden></section>
+            <section class="panel category">
+              <div class="catrow">
+                <img src="assets/fortnite.webp" width="48" height="48" alt="" />
+                <div>
+                  <h2>В-баксы</h2>
+                  <p>Fortnite</p>
+                </div>
+                <div class="fact">
+                  <i data-i="Clock"></i>
+                  <div>
+                    <p>Удержание средств</p>
+                    <strong>1 день после продажи</strong>
+                  </div>
+                </div>
+                <div class="fact">
+                  <i data-i="percent"></i>
+                  <div>
+                    <p>Комиссия<span class="long"> площадки</span></p>
+                    <strong>3%</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="registry">
+                <i data-i="Prohibit"></i
+                ><span
+                  >Перед публикацией проверьте
+                  <a
+                    target="_blank"
+                    rel="noopener"
+                    href="https://izi.market/rules/prohibited"
+                    >реестр запрещённых тематик<i data-i="ArrowUpRight"></i></a
+                ></span>
+              </div>
+            </section>
+            </div>
+            <div id="first" class="stack" role="tabpanel" aria-labelledby="s1">
+              <section class="panel stack info">
+                <h2>О товаре</h2>
+                <div class="pair" id="titles"></div>
+                <div class="pair" id="descriptions"></div>
+                <div class="images">
+                  <div class="row">
+                    <h3>Изображения</h3>
+                    <span class="muted" id="amount"></span>
+                  </div>
+                  <div id="gallery" class="row"></div>
+                  <input
+                    type="file"
+                    id="files"
+                    multiple
+                    hidden
+                    accept="image/png,image/jpeg,image/webp"
+                    aria-label="Выбрать изображения"
+                  />
+                  <div class="error" id="imageError" hidden role="alert"></div>
+                  <p id="filehint">
+                    Первое фото — обложка. PNG, JPG или WebP до 10 МБ.
+                  </p>
+                </div>
+              </section>
+              <section class="panel stack expandable">
+                <span class="sheet" aria-hidden="true"></span>
+                <h2>Характеристики</h2>
+                <div class="pair" id="traits"></div>
+                <div class="variants">
+                  <div class="row split">
+                    <h3>Варианты <span id="rowCount" class="muted"></span></h3>
+                    <button
+                      class="explain row"
+                      type="button"
+                      id="help"
+                      aria-controls="why"
+                      aria-expanded="false"
+                    >
+                      Что такое варианты?<i data-i="down"></i>
+                    </button>
+                  </div>
+                  <div class="reveal" id="why">
+                    <div>
+                      <p>
+                        Покупатель выберет количество В-баксов в карточке.
+                        Наличие и минимум заказа укажите в штуках для каждого
+                        номинала. Себестоимость видна только вам. Это поле можно
+                        оставить пустым.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="columns captions" aria-hidden="true">
+                    <span>В-баксы</span><span>Цена, ₽</span
+                    ><span>Наличие, шт.</span><span>Себестоимость, ₽</span
+                    ><span>Мин. заказ, шт.</span>
+                  </div>
+                  <div id="rows"></div><div id="rowFeedback" aria-hidden="true"></div>
+                  <div class="variant-tools row split">
+                    <button class="sub row" type="button" id="addRow">
+                      <i data-i="Plus"></i>Добавить вариант
+                    </button>
+                    <button type="button" id="estimate" class="row">
+                      <i data-i="slip"></i>Сколько получу
+                    </button>
+                  </div>
+                </div>
+              </section>
+              <section class="panel stack">
+                <div>
+                  <h2>Параметры заказа</h2>
+                  <p class="hint" id="systemHint"></p>
+                </div>
+                <div id="params"></div>
+                <button class="sub row" id="addParam" type="button">
+                  <i data-i="Plus"></i>Добавить параметр
+                </button>
+              </section>
+            </div>
+            <div id="second" class="stack" role="tabpanel" aria-labelledby="s2" hidden></div>
+          </form>
+          <aside id="view" aria-label="Предпросмотр">
+            <div id="buyerView" hidden></div>
+            <section class="panel preview expandable">
+              <span class="sheet" aria-hidden="true"></span>
+              <div class="row split">
+                <h2>Предпросмотр</h2>
+                <div
+                  class="seg row"
+                  id="lang"
+                  role="group"
+                  aria-label="Язык карточки"
+                >
+                  <button aria-pressed="true" lang="ru">RU</button
+                  ><button aria-pressed="false" lang="en">EN</button>
+                </div>
+              </div>
+              <button id="cover" aria-label="Открыть карточку товара">
+                <img alt="" width="300" height="300" id="mainImg" /><strong
+                  id="noCover"
+                  hidden
+                  ><i data-i="Plus"></i>Добавить обложку</strong
+                ><span><i data-i="expand"></i></span>
+              </button>
+              <div class="product-copy">
+                <div class="row price">
+                  <b id="total"></b><span id="available" class="push"></span>
+                </div>
+                <h3 id="listing"></h3>
+                <p class="meta" id="meta"></p>
+              </div>
+              <div class="sizePicker">
+                <div class="row split">
+                  <span id="sizeLabel">В-баксы</span
+                  ><small id="minimum"></small>
+                </div>
+                <div
+                  id="switcher"
+                  class="row"
+                  role="group"
+                  aria-labelledby="sizeLabel"
+                ></div>
+              </div>
+            </section>
+            <section class="panel order">
+              <h2>Поля при оформлении</h2>
+              <div id="buyer"></div>
+              <div class="row split" id="extra" hidden>
+                <span>Цена с доплатой</span><strong></strong>
+              </div>
+            </section>
+          </aside>
+          <section class="panel foot">
+            <div class="actions">
+              <button
+                type="submit"
+                form="product"
+                class="primary btn"
+                id="next"
+              >
+                Настроить выдачу<i data-i="ArrowRight"></i>
+              </button>
+              <button type="button" class="btn" id="secondary">
+                Сохранить черновик
+              </button>
+            </div>
+            <button class="secure row" id="safe">
+              <img
+                src="assets/shield.svg"
+                width="16"
+                height="16"
+                alt=""
+              />Безопасная сделка<i data-i="ChevronRightSmall"></i>
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
