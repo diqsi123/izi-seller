@@ -434,7 +434,14 @@ function testDelivery(){
   const stock=d.mode==='stock',direct=immediate(d)
   const c=dataFor()
   modal('Тестовая покупка',`<p>Без оплаты и списания товара со склада.</p>
-    ${api?select('Ответ сервера',['200 · Товар выдан','202 · В обработке','Нет ответа'],null,'id="responseD"'):''}
+    ${api?`<div class="control replyControl">
+      <span class="field" id="responseLabel">Ответ сервера</span>
+      <fieldset id="responseD" aria-labelledby="responseLabel">
+        <label><input type="radio" name="reply" value="ok" aria-label="200 · Выдан" checked><span><b>200</b>Выдан</span></label>
+        <label><input type="radio" name="reply" value="delay" aria-label="202 · В обработке"><span><b>202</b>В обработке</span></label>
+        <label><input type="radio" name="reply" value="timeout"><span>Нет ответа</span></label>
+      </fieldset>
+    </div>`:''}
     <div id="playD">${flowArt(d)}</div>
     <div id="testResult" role="status"></div><button id="playOrder" type="button" class="btn primary wide"></button>`,'deliveryDialog')
   dialog.classList.add('order-test')
@@ -462,12 +469,12 @@ function testDelivery(){
     screen('Товар выдан',sent,'Повторить проверку',begin,true)
   }
   function paid(){
-    const choice=api?$('#responseD').selectedIndex:0
-    if(direct||api&&choice===0)return finish()
+    const choice=api?$('#responseD input:checked').value:null
+    if(direct||api&&choice==='ok')return finish()
     route.className='pendingD'
     const manual=()=>screen('Ожидает выдачи',api?'Сервер не ответил. Выдайте товар вручную.':'Передайте товар в чате сделки в течение срока выдачи.','Выдать вручную',finish,d.early)
     if(site)return screen('Заказ оплачен','Покупатель перейдёт на '+esc(c.site)+'.','Получить на сайте',()=>screen('На сайте продавца',esc(c.site+c.path.replace('{order}','2841').replaceAll('{lang}',instructionLang)),'Подтвердить через API',finish,d.early),d.early)
-    if(api&&choice===1)return screen('Заказ в обработке','Сервер принял заказ и завершит выдачу через API.','Завершить через API',finish,d.early)
+    if(api&&choice==='delay')return screen('Заказ в обработке','Сервер принял заказ и завершит выдачу через API.','Завершить через API',finish,d.early)
     manual()
   }
   function begin(){
@@ -478,7 +485,7 @@ function testDelivery(){
       if(api)$('#responseD').disabled=true
       start.disabled=true
       start.textContent='Проверяем выдачу…'
-      route.className=direct||api&&$('#responseD').selectedIndex===0?'flowingD':'flowingD waitD'
+      route.className=direct||api&&$('#responseD input:checked').value==='ok'?'flowingD':'flowingD waitD'
       setTimeout(()=>{if(start.isConnected&&dialog.open)paid()},quietMotion()?0:890)
     })
   }

@@ -364,3 +364,24 @@
  .prefD input::after{transition:transform .18s var(--out)}
 }
 
+
+.replyControl{container-type:inline-size}
+#responseD{
+  display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:2px;
+  min-width:0;margin:0;padding:4px;border:0;border-radius:14px;background:var(--box);
+}
+#responseD label{position:relative;min-width:0}
+#responseD input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;opacity:0}
+#responseD span{
+  display:flex;align-items:center;justify-content:center;height:36px;border-radius:10px;
+  font-size:13px;font-weight:550;letter-spacing:-.015em;white-space:nowrap;color:var(--dim);
+  transition:background-color .15s,color .15s,box-shadow .15s;
+}
+#responseD b{font:inherit;font-variant-numeric:tabular-nums;margin-right:5px;color:var(--dim)}
+#responseD input:checked+span{background:#414145;color:var(--text);box-shadow:inset 0 1px 0 #ffffff0f,0 1px 3px #0002}
+#responseD input:focus-visible+span{outline:2px solid var(--green);outline-offset:-2px}
+#responseD:disabled{opacity:.62}
+#responseD:disabled input{cursor:default}
+@media(hover:hover){#responseD input:enabled:hover+span{color:var(--text)}}
+@container(max-width:333px){#responseD b{display:none}#responseD span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#responseD span{transition:none}}
